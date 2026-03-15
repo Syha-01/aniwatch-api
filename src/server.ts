@@ -75,12 +75,14 @@ app.onError(errorHandler);
         return;
     }
 
+    const port = process.env.PORT ? Number(process.env.PORT) : env.ANIWATCH_API_PORT;
     const server = serve({
-        port: env.ANIWATCH_API_PORT,
+        port,
+        hostname: "0.0.0.0",
         fetch: app.fetch,
     }).addListener("listening", () =>
         log.info(
-            `aniwatch-api RUNNING at http://localhost:${env.ANIWATCH_API_PORT}`
+            `aniwatch-api RUNNING at http://0.0.0.0:${port}`
         )
     );
 
